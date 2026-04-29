@@ -1,0 +1,8 @@
+log_sources:
+  firewall: data/sample_logs/firewall_logs.json
+  web: data/sample_logs/web_logs.json
+  auth: data/sample_logs/auth_logs.json
+
+alerts:
+  brute_force_threshold: 5
+  port_scan_threshold: 10

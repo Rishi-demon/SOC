@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOC Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>🛡️ SOC Dashboard</h1>
+
+    <div class="card">
+        <h2>Total Alerts: {{ summary.total_alerts }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Threat Breakdown</h3>
+        <ul>
+            {% for threat, count in summary.threat_count.items() %}
+                <li>{{ threat }} : {{ count }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Blocked IPs</h3>
+        <ul>
+            {% for ip in summary.blocked_ips %}
+                <li>{{ ip }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>
